@@ -1,0 +1,215 @@
+"""Central source of truth for academic configuration and demo seed data.
+
+Nothing academic (programmes, subjects, electives, credits) is hardcoded in
+routes or the frontend. Everything derives from the structures below.
+"""
+
+PROGRAMME = {
+    "code": "MSC-CS-MU-CDOE",
+    "name": "M.Sc. Computer Science — University of Mumbai CDOE",
+    "short_name": "M.Sc. Computer Science",
+    "institution": "University of Mumbai",
+    "department": "Centre for Distance and Online Education (CDOE)",
+}
+
+# Admission years double as batch labels for this programme.
+ADMISSION_YEARS = ["2024-26", "2025-27", "2026-28"]
+BATCHES = ["2024-26", "2025-27", "2026-28"]
+SEMESTERS = [1, 2, 3, 4]
+
+GENDERS = ["Female", "Male", "Non-binary", "Prefer not to say", "Other"]
+
+COUNTRY_CODES = [
+    {"code": "+91", "label": "India (+91)", "digits": 10},
+    {"code": "+1", "label": "USA / Canada (+1)", "digits": 10},
+    {"code": "+44", "label": "United Kingdom (+44)", "digits": 10},
+    {"code": "+971", "label": "UAE (+971)", "digits": 9},
+    {"code": "+65", "label": "Singapore (+65)", "digits": 8},
+]
+
+# Subject configuration keyed by (admission_year, semester).
+# Each subject: {code, name, credits}. Electives: student picks exactly ONE.
+SUBJECT_CONFIG = {
+    ("2024-26", 1): {
+        "compulsory": [
+            {"code": "57711", "name": "Applied Signal & Image Processing", "credits": 4},
+            {"code": "57721", "name": "Software Defined Networking", "credits": 4},
+            {"code": "57731", "name": "Principles of Compiler Design", "credits": 2},
+            {"code": "57791", "name": "Research Methodology", "credits": 4},
+        ],
+        "electives": [
+            {"code": "57751", "name": "NoSQL Technologies", "credits": 2},
+            {"code": "57752", "name": "Robotics", "credits": 2},
+            {"code": "57753", "name": "UI/UX Design", "credits": 2},
+        ],
+    },
+    ("2024-26", 2): {
+        "compulsory": [
+            {"code": "57811", "name": "Advanced Database Systems", "credits": 4},
+            {"code": "57821", "name": "Cloud Computing & Virtualization", "credits": 4},
+            {"code": "57831", "name": "Machine Learning", "credits": 4},
+            {"code": "57891", "name": "Project Work — Phase I", "credits": 2},
+        ],
+        "electives": [
+            {"code": "57851", "name": "NoSQL Databases", "credits": 2},
+            {"code": "57852", "name": "Natural Language Processing", "credits": 2},
+            {"code": "57853", "name": "Blockchain Technologies", "credits": 2},
+        ],
+    },
+    ("2025-27", 1): {
+        "compulsory": [
+            {"code": "57711", "name": "Applied Signal & Image Processing", "credits": 4},
+            {"code": "57721", "name": "Software Defined Networking", "credits": 4},
+            {"code": "57731", "name": "Principles of Compiler Design", "credits": 2},
+            {"code": "57791", "name": "Research Methodology", "credits": 4},
+        ],
+        "electives": [
+            {"code": "57751", "name": "NoSQL Technologies", "credits": 2},
+            {"code": "57752", "name": "Robotics", "credits": 2},
+            {"code": "57753", "name": "UI/UX Design", "credits": 2},
+        ],
+    },
+    ("2026-28", 1): {
+        "compulsory": [
+            {"code": "57711", "name": "Applied Signal & Image Processing", "credits": 4},
+            {"code": "57721", "name": "Software Defined Networking", "credits": 4},
+            {"code": "57731", "name": "Principles of Compiler Design", "credits": 2},
+            {"code": "57791", "name": "Research Methodology", "credits": 4},
+        ],
+        "electives": [
+            {"code": "57751", "name": "NoSQL Technologies", "credits": 2},
+            {"code": "57752", "name": "Robotics", "credits": 2},
+            {"code": "57753", "name": "UI/UX Design", "credits": 2},
+        ],
+    },
+}
+
+
+def get_subject_config(admission_year: str, semester: int):
+    """Return {compulsory, electives} for the slot, or None if not configured."""
+    return SUBJECT_CONFIG.get((admission_year, int(semester)))
+
+
+def build_enrollment(admission_year: str, semester: int, elective_code: str):
+    """Validate + assemble the enrolled subjects for a student.
+
+    Returns (enrollment_dict, error_string). error_string is None on success.
+    """
+    cfg = get_subject_config(admission_year, semester)
+    if not cfg:
+        return None, "No academic configuration exists for the selected admission year and semester."
+    electives = cfg["electives"]
+    chosen = next((e for e in electives if e["code"] == elective_code), None)
+    if not chosen:
+        return None, "Please select a valid elective subject for this semester."
+    enrolled = list(cfg["compulsory"]) + [dict(chosen, elective=True)]
+    total_credits = sum(s["credits"] for s in enrolled)
+    enrollment = {
+        "compulsory": cfg["compulsory"],
+        "elective": chosen,
+        "enrolled_subjects": enrolled,
+        "subject_count": len(enrolled),
+        "total_credits": total_credits,
+    }
+    return enrollment, None
+
+
+# Registration status lifecycle
+STATUS = {
+    "DRAFT": "draft",
+    "SUBMITTED": "submitted",
+    "PENDING": "pending_verification",
+    "ADDITIONAL_INFO": "additional_info_required",
+    "APPROVED": "approved",
+    "REJECTED": "rejected",
+    "SUSPENDED": "suspended",
+}
+
+ROLES = ["super_admin", "student", "faculty", "representative"]
+
+# ---------------------------------------------------------------------------
+# Demo accounts (development/testing fixtures). Seeded only when DEMO_MODE is on.
+# Passwords are seeded via DEMO_PASSWORD. These are NOT real credentials.
+# ---------------------------------------------------------------------------
+DEMO_PASSWORD = "Demo@1234"
+
+DEMO_ACCOUNTS = [
+    {
+        "role_id": "super_admin",
+        "email": "admin@cdoe.mu.ac.in",
+        "full_name": "Platform Administrator",
+        "role": "super_admin",
+        # Admin also holds an independently-approved student workspace to
+        # demonstrate the workspace switcher.
+        "roles": ["super_admin", "student"],
+        "status": "approved",
+        "description": "Complete platform administration workspace — users, registrations, academics and settings.",
+        "academic": {
+            "admission_year": "2024-26",
+            "batch": "2024-26",
+            "semester": 2,
+            "elective_code": "57851",
+        },
+    },
+    {
+        "role_id": "approved_student",
+        "email": "aarav.rao@student.cdoe.mu.ac.in",
+        "full_name": "Aarav Rao",
+        "role": "student",
+        "roles": ["student"],
+        "status": "approved",
+        "description": "Approved M.Sc. CS student. Full student academic workspace.",
+        "academic": {
+            "admission_year": "2024-26",
+            "batch": "2024-26",
+            "semester": 2,
+            "elective_code": "57851",  # NoSQL Databases
+        },
+    },
+    {
+        "role_id": "faculty",
+        "email": "neha.shah@faculty.cdoe.mu.ac.in",
+        "full_name": "Prof. Neha Shah",
+        "role": "faculty",
+        "roles": ["faculty"],
+        "status": "approved",
+        "description": "Faculty workspace limited to assigned subjects and faculty permissions.",
+        "faculty_profile": {
+            "assigned_subjects": [
+                {"code": "57811", "name": "Advanced Database Systems", "semester": 2, "batch": "2024-26"},
+            ],
+            "designation": "Assistant Professor",
+        },
+    },
+    {
+        "role_id": "representative",
+        "email": "rohan.mehta@student.cdoe.mu.ac.in",
+        "full_name": "Rohan Mehta",
+        "role": "representative",
+        "roles": ["representative"],
+        "status": "approved",
+        "description": "Student representative workspace — limited batch-related functions.",
+        "rep_profile": {"batch": "2024-26", "semester": 2},
+        "academic": {
+            "admission_year": "2024-26",
+            "batch": "2024-26",
+            "semester": 2,
+            "elective_code": "57851",
+        },
+    },
+    {
+        "role_id": "pending_student",
+        "email": "priya.sharma@applicant.cdoe.mu.ac.in",
+        "full_name": "Priya Sharma",
+        "role": "student",
+        "roles": ["student"],
+        "status": "pending_verification",
+        "description": "Pending-approval applicant. Can view registration status only, no academic access.",
+        "academic": {
+            "admission_year": "2026-28",
+            "batch": "2026-28",
+            "semester": 1,
+            "elective_code": "57752",
+        },
+    },
+]

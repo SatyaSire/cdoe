@@ -1,0 +1,366 @@
+{
+  "project_name": "CDOE Student Hub - University of Mumbai",
+  "app_type": "hybrid_fullstack (Academic Role-Based SaaS & Multi-Step Auth Experience)",
+  "design_vision": "A distinguished academic management platform blending timeless collegiate authority with modern, frictionless distance-learning workflows. Clean architectural clarity, spacious typography, deep navy prestige, crisp white elevated cards, soft ice-blue layered backgrounds, and restrained muted gold highlights.",
+  "strict_color_palette": {
+    "primary_brand": {
+      "hex": "#102F59",
+      "name": "Deep Navy",
+      "usage": "Top navigation bar background, active navigation drawer items, main H1/H2 headings, primary CTA buttons, official seal badge, dark accents",
+      "tailwind_equivalent": "bg-[#102F59] text-[#102F59] border-[#102F59]"
+    },
+    "surface_main": {
+      "hex": "#FFFFFF",
+      "name": "Pure White",
+      "usage": "Main card surfaces, modal dialogs, data table backgrounds, input backgrounds",
+      "tailwind_equivalent": "bg-[#FFFFFF]"
+    },
+    "secondary_background": {
+      "hex": "#DCE7F4",
+      "name": "Ice Blue",
+      "usage": "Page body background tints, subtle pill backdrops, table header alternating rows, soft tag containers, stepper line inactive track",
+      "tailwind_equivalent": "bg-[#DCE7F4] text-[#102F59]"
+    },
+    "muted_gold": {
+      "hex": "#C99A35",
+      "name": "Muted Gold",
+      "usage": "Selected indicators, active step badges, status pill for 'Pending'/'Honors', subtle focus rings, decorative top border trim on hero cards, verified badges",
+      "tailwind_equivalent": "bg-[#C99A35] text-[#C99A35] border-[#C99A35]"
+    },
+    "steel_blue": {
+      "hex": "#4778AD",
+      "name": "Steel Blue",
+      "usage": "Secondary action buttons, subtle link hovers, active tab underlines, icons, subheadings, information banners",
+      "tailwind_equivalent": "bg-[#4778AD] text-[#4778AD] border-[#4778AD]"
+    },
+    "dark_text": {
+      "hex": "#172B45",
+      "name": "Dark Text (Primary Ink)",
+      "usage": "Body text, form labels, card body, table data, breadcrumb secondary text. Never use pure black #000000.",
+      "tailwind_equivalent": "text-[#172B45]"
+    },
+    "soft_border": {
+      "hex": "#D6E1EE",
+      "name": "Soft Border",
+      "usage": "Input field borders, card borders, horizontal separators, navigation dividers, drawer collapse borders",
+      "tailwind_equivalent": "border-[#D6E1EE]"
+    },
+    "surface_tint_subtle": {
+      "hex": "#F4F8FC",
+      "name": "Soft Academic Tint",
+      "usage": "App workspace canvas background, table row hover, read-only field fills",
+      "tailwind_equivalent": "bg-[#F4F8FC]"
+    },
+    "forbidden_colors": [
+      "No neon greens/pinks",
+      "No gaming gradients or purples (#7351B7)",
+      "No burgundy or deep red primary themes",
+      "No default saturated SaaS blue (#2563EB)",
+      "No pure pitch black (#000000) for body text"
+    ]
+  },
+  "typography": {
+    "heading_font": "Cinzel, Cormorant Garamond, or Merriweather for University branding labels; Outfit or Cabinet Grotesk style clean geometric display sans for Dashboard UI headers (e.g., 'font-serif' for academic prestige overlines and 'font-sans font-bold tracking-tight' for interface headers)",
+    "body_font": "System UI / Segoe UI / Apple-System with high APCA contrast; strictly NO Inter for main and sub-headings",
+    "hierarchy": {
+      "display_hero": "text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#102F59] tracking-tight leading-tight",
+      "h1_page_title": "text-2xl sm:text-3xl font-bold text-[#102F59] tracking-tight",
+      "h2_section_title": "text-xl sm:text-2xl font-semibold text-[#102F59] tracking-tight",
+      "h3_card_title": "text-lg sm:text-xl font-semibold text-[#172B45]",
+      "h4_widget_header": "text-base font-semibold text-[#102F59]",
+      "overline_academic": "text-xs uppercase tracking-[0.2em] font-medium text-[#4778AD]",
+      "body_regular": "text-sm sm:text-base text-[#172B45] leading-relaxed",
+      "body_muted": "text-xs sm:text-sm text-[#4778AD] leading-normal",
+      "label": "text-xs font-semibold text-[#172B45] uppercase tracking-wider",
+      "badge_text": "text-xs font-medium tracking-wide"
+    }
+  },
+  "spacing_and_radii": {
+    "spacing_scale": {
+      "container_padding": "p-6 sm:p-8 lg:p-10",
+      "card_padding": "p-5 sm:p-7",
+      "grid_gap": "gap-6 lg:gap-8",
+      "form_field_gap": "space-y-4 sm:space-y-5",
+      "nav_drawer_padding": "px-4 py-6"
+    },
+    "border_radii": {
+      "cards": "rounded-2xl",
+      "inputs": "rounded-xl",
+      "buttons": "rounded-xl",
+      "badges_pills": "rounded-full",
+      "drawer": "rounded-none",
+      "modals": "rounded-2xl"
+    },
+    "shadows": {
+      "subtle_card": "shadow-[0_4px_20px_-2px_rgba(16,47,89,0.06)]",
+      "elevated_card": "shadow-[0_12px_36px_-6px_rgba(16,47,89,0.10)]",
+      "floating_panel": "shadow-[0_20px_50px_-10px_rgba(16,47,89,0.18)]",
+      "inner_stroke": "border border-[#D6E1EE]"
+    }
+  },
+  "component_blueprints": {
+    "brand_header_banner": {
+      "visual": "Refined collegiate banner: 'University of Mumbai — CDOE' overline in Muted Gold (#C99A35) + Deep Navy (#102F59) title 'CDOE Student Hub' with academic emblem icon and distance learning badge.",
+      "styles": "bg-[#FFFFFF] border-b border-[#D6E1EE] px-6 py-4 flex items-center justify-between"
+    },
+    "login_page": {
+      "anti_pattern_avoidance": "DO NOT use the standard split screen (half dark photo / half basic form). Instead build a centered, elevated academic portal card on an architectural Ice Blue subtly patterned canvas with collegiate crest emblem, clear credential inputs, 'Demo Access Quick Pick' shortcut, and security advisories.",
+      "structure": [
+        "Top University of Mumbai identity pill with gold seal emblem icon",
+        "Centered elevated master card (max-w-md sm:max-w-lg w-full bg-[#FFFFFF] border border-[#D6E1EE] rounded-2xl p-8 sm:p-10 shadow-elevated)",
+        "Distinctive header: 'Welcome to CDOE Student Hub' with M.Sc. Computer Science Distance Portal badge",
+        "Form fields: Student PRN / Registration Email, Password (with eye toggle), Remember Session checkbox, 'Forgot Password?' link",
+        "Primary action: Deep Navy button 'Sign In to Academic Portal' with subtle gold active highlight",
+        "Bottom panel: 'New M.Sc. CS Student? Begin 4-Step Registration' with distinct outline pill",
+        "Quick Switch: Seeded Demo Accounts floating modal/drawer trigger"
+      ]
+    },
+    "multi_step_registration": {
+      "concept": "A structured 4-step graduation-track wizard for M.Sc. Computer Science applicants",
+      "progress_stepper": {
+        "steps": [
+          {"step": 1, "title": "Personal Details", "desc": "Identity, contact & domicile"},
+          {"step": 2, "title": "Academic Details", "desc": "Qualifications, PRN & Electives"},
+          {"step": 3, "title": "Account Setup", "desc": "Credentials & security questions"},
+          {"step": 4, "title": "Review & Submit", "desc": "Verification & declaration"}
+        ],
+        "visual_state": "Completed steps show Deep Navy circle with checkmark; active step shows Muted Gold (#C99A35) ring and pulse; upcoming steps show Soft Border (#D6E1EE) with Ice Blue (#DCE7F4) number."
+      },
+      "step_content_specs": {
+        "step_1": "Full Name as per SSC/Degree, Email, Phone number, Date of Birth, Gender, Address, Aadhar / Domicile ID",
+        "step_2": "Undergraduate Degree (B.Sc. CS, B.Sc. IT, BCA, B.E./B.Tech), Graduation Year, Marks/CGPA, M.Sc. CS Specialization Track (e.g., Cloud Computing & Advanced Distributed Systems, Data Science & Machine Intelligence, Cyber Security & Cryptography), Semester selection (Sem I / Sem II)",
+        "step_3": "Desired Portal Username, Password with interactive 4-bar strength indicator (Length, Numbers, Symbols, Uppercase), Confirm Password, Security Recovery Question selection",
+        "step_4": "Consolidated summary review card with edit shortcuts for each section, formal CDOE distance learning declaration checkbox, and 'Submit Academic Application' button."
+      }
+    },
+    "demo_accounts_panel": {
+      "concept": "Fast role switcher with 5 seeded accounts representing all academic stakeholders",
+      "roles": [
+        {
+          "role_id": "super_admin",
+          "name": "Dr. Arvind Kulkarni",
+          "title": "Super Administrator / Controller of CDOE",
+          "email": "admin.cdoe@mu.ac.in",
+          "status": "Active / Verified",
+          "badge_color": "bg-[#102F59] text-white",
+          "description": "Full access to student verification queue, faculty assignments, system audit logs, and curriculum publication.",
+          "initials": "AK"
+        },
+        {
+          "role_id": "approved_student",
+          "name": "Sneha R. Patil",
+          "title": "Enrolled M.Sc. CS Student (Sem-II)",
+          "email": "sneha.patil@student.mu.ac.in",
+          "status": "Enrolled / Verified",
+          "badge_color": "bg-[#DCE7F4] text-[#102F59] border border-[#4778AD]",
+          "description": "Access to Study Material, Recorded Lectures, Internal Assessment Submissions, Hall Ticket & Exam Schedule.",
+          "initials": "SP"
+        },
+        {
+          "role_id": "faculty",
+          "name": "Prof. Meenakshi Sundaram",
+          "title": "Department Chair & Faculty (Advanced Algorithms)",
+          "email": "m.sundaram@faculty.mu.ac.in",
+          "status": "Active Faculty",
+          "badge_color": "bg-[#DCE7F4] text-[#102F59]",
+          "description": "Upload syllabus modules, grade distance assignments, post discussion boards, and schedule counseling sessions.",
+          "initials": "MS"
+        },
+        {
+          "role_id": "representative",
+          "name": "Rohan D. Deshmukh",
+          "title": "Student Council Representative (M.Sc. Distance)",
+          "email": "rohan.rep@student.mu.ac.in",
+          "status": "Elected Representative",
+          "badge_color": "bg-[#C99A35]/20 text-[#102F59] border border-[#C99A35]",
+          "description": "Manage peer study groups, voice student queries to CDOE grievance cell, and publish student bulletin alerts.",
+          "initials": "RD"
+        },
+        {
+          "role_id": "pending_student",
+          "name": "Tanmay V. Shinde",
+          "title": "M.Sc. CS Applicant (Fresh Registration)",
+          "email": "tanmay.shinde@applicant.mu.ac.in",
+          "status": "Pending Verification",
+          "badge_color": "bg-[#C99A35] text-white",
+          "description": "Simulate applicant workflow under document review with pending approval status screen.",
+          "initials": "TS"
+        }
+      ],
+      "actions": "Single-click 'Use Demo Account' button that auto-authenticates into the respective role dashboard or status view."
+    },
+    "auth_status_screens": {
+      "concept": "Dedicated professional academic status screens with distinct institutional guidance and clear next steps",
+      "screens": [
+        {
+          "status_id": "registration_submitted",
+          "title": "Registration Successfully Submitted",
+          "badge": "Under Review",
+          "icon": "Clock / GraduationCap",
+          "message": "Your application for M.Sc. Computer Science (Distance Education) has been registered with Application ID #MU-CDOE-2026-8842. The CDOE Verification Committee will verify your degree transcripts within 3 working days."
+        },
+        {
+          "status_id": "pending_approval",
+          "title": "Document Verification Pending",
+          "badge": "Pending CDOE Desk",
+          "icon": "FileCheck",
+          "message": "Your profile is awaiting final clearance from the CDOE Scrutiny Officer. You will receive an SMS and email notification once approved."
+        },
+        {
+          "status_id": "additional_info_required",
+          "title": "Additional Verification Required",
+          "badge": "Action Required",
+          "icon": "AlertCircle",
+          "message": "The scrutiny committee noted that your B.Sc. Semester VI marksheet is not clearly legible. Please re-upload your attested degree marksheet."
+        },
+        {
+          "status_id": "rejected",
+          "title": "Application Not Approved",
+          "badge": "Eligibility Incomplete",
+          "icon": "XCircle",
+          "message": "Your application does not meet the minimum criteria of 50% in qualifying Bachelor's degree for M.Sc. CS distance stream. Please contact the helpdesk."
+        },
+        {
+          "status_id": "account_suspended",
+          "title": "Account Access Temporarily Suspended",
+          "badge": "Administrative Hold",
+          "icon": "ShieldAlert",
+          "message": "Your portal access has an administrative hold pending semester fee clearance or identity re-verification. Contact accounts.cdoe@mu.ac.in."
+        },
+        {
+          "status_id": "access_denied",
+          "title": "Access Restricted (Role Unauthorized)",
+          "badge": "403 Unauthorized",
+          "icon": "Lock",
+          "message": "Your authenticated student role does not possess permissions to inspect the Super Admin Academic Audit Logs."
+        },
+        {
+          "status_id": "session_expired",
+          "title": "Academic Session Expired",
+          "badge": "Re-authentication Needed",
+          "icon": "RotateCcw",
+          "message": "For examination and grading integrity, sessions automatically terminate after 30 minutes of inactivity. Please re-enter your credentials."
+        }
+      ]
+    },
+    "dashboard_shell": {
+      "global_navigation_drawer": {
+        "states": "Expanded (260px width), Collapsed (72px width with icon tooltips), and Mobile Slide-Out (sheet with backdrop scrim #102F59/40)",
+        "style": "bg-[#102F59] text-white flex flex-col justify-between border-r border-[#102F59]",
+        "brand_section": "University of Mumbai crest placeholder with 'CDOE Hub' text and collapse/expand toggle button",
+        "active_item_style": "bg-white/15 text-white border-l-4 border-[#C99A35] font-semibold pl-4",
+        "inactive_item_style": "text-white/75 hover:bg-white/10 hover:text-white transition-colors pl-4",
+        "bottom_utility": "Active role indicator card, Muted Gold 'Demo Mode Active' badge, and Logout button"
+      },
+      "top_navigation_bar": {
+        "style": "h-16 bg-[#FFFFFF] border-b border-[#D6E1EE] px-6 flex items-center justify-between sticky top-0 z-30",
+        "elements": [
+          "Left: Drawer toggle button, Academic Breadcrumb (e.g., 'CDOE Portal / M.Sc. CS / Dashboard'), Role Badge",
+          "Center: Global academic search placeholder ('Search syllabus, assignments, circulars...')",
+          "Right: Academic Term badge ('AY 2026-27 | Distance Stream'), Notifications dropdown with unread badge count, User profile avatar pill with dropdown menu"
+        ]
+      },
+      "role_specific_views": {
+        "student": {
+          "widgets": [
+            "Current Enrolled Semester Card (M.Sc. CS - Sem II) with PRN and Academic Mentor",
+            "Next Distance Lecture Schedule (Live WebEx link placeholder)",
+            "Assignment Submission Milestones with due date badges",
+            "E-Library & Study Material quick downloads",
+            "Recent CDOE Examination Circulars feed"
+          ]
+        },
+        "super_admin": {
+          "widgets": [
+            "Student Admission Pipeline stats (Total Applicants, Verified, Pending Scrutiny, Suspended)",
+            "Scrutiny Queue with quick 'Approve / Request Info' actions",
+            "Faculty Course Allocations summary",
+            "System Audit & Distance Exam Hall Ticket releases"
+          ]
+        },
+        "faculty": {
+          "widgets": [
+            "Assigned Courses (e.g., Advanced Distributed Systems & Cloud, Machine Intelligence)",
+            "Pending Assignment Evaluations with student submissions count",
+            "Upcoming Virtual Counseling & Doubt Clearing Sessions",
+            "Study Material Upload & Circular Broadcast action"
+          ]
+        },
+        "representative": {
+          "widgets": [
+            "Student Batch Grievances & Queries ticker",
+            "Peer Study Group Coordination boards",
+            "Official CDOE Liaison announcements",
+            "Student Poll on Exam Center Preferences"
+          ]
+        }
+      },
+      "placeholder_module_pages": {
+        "design": "Clean, elevated academic holding pages for future phases (e.g., 'E-Library & Digital Repositories', 'Examination Hall Tickets & Results', 'Assignment Submission Engine', 'Distance Counseling Schedule'). Includes an illustrative collegiate watermark, module scope description, Phase-2 timeline banner, and an 'Export Syllabus Preview' interactive action."
+      }
+    }
+  },
+  "interactive_states": {
+    "buttons": {
+      "primary": "bg-[#102F59] hover:bg-[#172B45] active:bg-[#0D2544] text-white font-medium px-5 py-2.5 rounded-xl shadow-sm transition-all focus:ring-2 focus:ring-[#C99A35] focus:outline-none",
+      "secondary": "bg-[#DCE7F4] hover:bg-[#c9daec] active:bg-[#b8cde4] text-[#102F59] font-medium px-5 py-2.5 rounded-xl transition-all border border-[#D6E1EE]",
+      "accent_gold": "bg-[#C99A35] hover:bg-[#b3882e] active:bg-[#9c7526] text-white font-medium px-5 py-2.5 rounded-xl shadow-sm transition-all focus:ring-2 focus:ring-[#102F59]",
+      "ghost": "text-[#4778AD] hover:bg-[#DCE7F4]/50 hover:text-[#102F59] px-4 py-2 rounded-xl transition-colors"
+    },
+    "inputs": {
+      "base": "bg-[#FFFFFF] border border-[#D6E1EE] text-[#172B45] rounded-xl px-4 py-2.5 text-sm focus:border-[#4778AD] focus:ring-2 focus:ring-[#DCE7F4] focus:outline-none transition-all placeholder:text-[#4778AD]/60"
+    },
+    "cards": {
+      "base": "bg-[#FFFFFF] border border-[#D6E1EE] rounded-2xl p-6 shadow-[0_4px_20px_-2px_rgba(16,47,89,0.06)] hover:shadow-[0_8px_28px_-4px_rgba(16,47,89,0.09)] transition-shadow"
+    }
+  },
+  "image_urls": {
+    "academic_library_hero": {
+      "url": "https://images.unsplash.com/photo-1597920940566-a77511f9327d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHx1bml2ZXJzaXR5JTIwbGlicmFyeSUyMGFyY2hpdGVjdHVyZSUyMHN0dWR5fGVufDB8fHx8MTc5NTQ0MzY0NXww&ixlib=rb-4.1.0&q=85",
+      "description": "Symmetrical modern university library stacks with reading gallery - used for subtle auth card side graphic or portal ambient texture",
+      "category": "auth_background"
+    },
+    "university_cathedral_library": {
+      "url": "https://images.unsplash.com/photo-1531259736756-6caccf485f81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwbGlicmFyeSUyMGFyY2hpdGVjdHVyZSUyMHN0dWR5fGVufDB8fHx8MTc5NTQ0MzY0NXww&ixlib=rb-4.1.0&q=85",
+      "description": "Heritage academic study hall representing Mumbai University's rich collegiate legacy",
+      "category": "heritage_reference"
+    },
+    "modern_library_copenhagen": {
+      "url": "https://images.pexels.com/photos/34260079/pexels-photo-34260079.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Contemporary academic study hub with clean architectural lines for distance digital learning",
+      "category": "student_hub_showcase"
+    }
+  },
+  "testing_attributes": {
+    "rules": "All interactive buttons, input elements, drawer toggles, demo account selectors, and status badges MUST carry distinct data-testid attributes formatted in kebab-case.",
+    "sample_ids": [
+      "login-username-input",
+      "login-password-input",
+      "login-submit-button",
+      "forgot-password-link",
+      "registration-step-1-next",
+      "registration-step-2-next",
+      "registration-step-3-next",
+      "registration-submit-button",
+      "demo-account-super-admin-btn",
+      "demo-account-student-btn",
+      "demo-account-faculty-btn",
+      "demo-account-rep-btn",
+      "demo-account-pending-btn",
+      "global-drawer-toggle-btn",
+      "topbar-user-profile-menu",
+      "topbar-notifications-btn",
+      "auth-status-continue-btn"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the 7 approved colors: Deep Navy #102F59, White #FFFFFF, Ice Blue #DCE7F4, Muted Gold #C99A35, Steel Blue #4778AD, Dark Text #172B45, Soft Border #D6E1EE. Do not add outside accent colors.",
+    "Avoid the generic split login template. Use a centered, elevated academic card with institutional header, security advisories, and quick demo account drawer.",
+    "Implement the 4-step student registration wizard with live progress stepper and field validations specifically geared to M.Sc. Computer Science at CDOE, University of Mumbai.",
+    "Provide all 5 seeded demo accounts in an easy-to-use drawer or modal that instantly switches user role and context without friction.",
+    "Support all 7 requested auth status screens (registration submitted, pending approval, additional info required, rejected, account suspended, access denied, session expired).",
+    "Build the dashboard shell with an interactive left drawer (supporting expanded, collapsed with tooltips, and mobile sheet overlay), a top navigation bar with search/notifications/profile, and role-specific widgets for all 4 roles.",
+    "Ensure polished placeholder module pages for upcoming features with informative academic roadmaps and mock action buttons.",
+    "Every interactive element must include data-testid for end-to-end automated testing."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "summary": "Iteration 2 retest. Backend: test_cdoe_hub.py was updated for the stricter admin transitions and re-run, 42/42 pass. New tests cover 409 INVALID_TRANSITION (reinstate/suspend on pending, approved->reject, rejected->suspend), 422 for a missing or blank message on reject/request_info/suspend (status unchanged afterwards), and a check that login and /auth/me no longer return failed_attempts, lock_until, mobile_digits or role_id. Frontend: the Super Admin workspace switch now lands on /student/dashboard and back on /admin/dashboard (two round trips, also from /admin/pending-approvals, and it persists after a reload). /login at 390px: both cards are 358px wide (right edge 374), scrollWidth is 390 and the Forgot password link is visible. At 1920px the sign-in card is 448px and the demo panel 436px. Mobile shell: the demo banner shows the short label 'Demo Mode · illustrative data', the breadcrumb is display:none and the title 'Dashboard' is visible. Both retests pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Register step 1", "issues": ["Carry-over from iteration 1, not rechecked: the DOB field uses the browser's native date input instead of the shadcn Calendar."]},
+      {"screen": "Mobile app shell", "issues": ["Minor: the success toast after demo login covers the top bar and banner on mobile for a few seconds."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_cdoe_hub.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": ["LOW (optional): replace the native DOB date input with the shadcn Calendar date picker."],
+  "critical_code_review_comments": [
+    "admin_action checks the transition (409) before the message (422), so a bad transition without a message returns 409. That order is reasonable.",
+    "approved->reject is now disallowed (only suspend). Confirm this is the intended business rule.",
+    "The frontend ACTIONS_BY_STATUS map in the admin registrations page matches the backend's allowed map."
+  ],
+  "updated_files": ["/app/backend/tests/test_cdoe_hub.py"],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "100% of the retested flows"},
+  "seed_data_creation": "None. TEST users (test_*@example.com) were created by pytest and deleted by id. 0 are left over. The demo accounts are unchanged (Priya pending_verification, Aarav approved).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run pytest /app/backend/tests/test_cdoe_hub.py (it cleans up via pymongo by id). The lifecycle test now expects approved->reject to return 409. The workspace switch uses window.location.assign (a full reload)."
+}
