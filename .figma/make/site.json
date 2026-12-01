@@ -1,0 +1,11 @@
+{
+  "title": "CDOE Student Hub",
+  "description": "A Super Admin hub for managing faculty profiles, account status, and subject and batch assignments in one place.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
